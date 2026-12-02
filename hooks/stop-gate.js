@@ -26,11 +26,11 @@ const EXCUSES = [
 ];
 
 function getMode(cwd) {
-  const env = String(process.env.STOPWHINING_MODE || '').trim().toLowerCase();
+  const env = String(process.env.AGENTPUMP_MODE || '').trim().toLowerCase();
   if (MODES.includes(env)) return env;
   try {
     const first = fs.readFileSync(path.join(cwd, 'AGENTS.md'), 'utf8').split('\n', 1)[0];
-    const m = first.match(/stopwhining-mode:\s*([a-z]+)/i);
+    const m = first.match(/agentpump-mode:\s*([a-z]+)/i);
     if (m && MODES.includes(m[1].toLowerCase())) return m[1].toLowerCase();
   } catch (e) { /* no AGENTS.md: default */ }
   return 'pump';
@@ -93,7 +93,7 @@ function checkReport(report) {
 }
 
 function statePath(sessionId) {
-  const base = process.env.CLAUDE_PLUGIN_DATA || process.env.PLUGIN_DATA || path.join(os.homedir(), '.config', 'stop-whining');
+  const base = process.env.CLAUDE_PLUGIN_DATA || process.env.PLUGIN_DATA || path.join(os.homedir(), '.config', 'agent-pump');
   return path.join(base, 'sessions', String(sessionId || 'default').replace(/[^\w-]/g, '_') + '.json');
 }
 
@@ -104,7 +104,7 @@ function loadState(file) {
 
 function saveState(file, state) {
   try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); }
-  catch (e) { process.stderr.write(`stop-whining: could not save retry count: ${e.message}\n`); }
+  catch (e) { process.stderr.write(`agent-pump: could not save retry count: ${e.message}\n`); }
 }
 
 // Pure decision: returns the hook output object, or null to let the agent stop silently.
@@ -155,11 +155,11 @@ function main() {
   process.stdin.on('end', () => {
     let input = {};
     try { input = JSON.parse(raw || '{}'); } catch (e) {
-      process.stderr.write(`stop-whining: bad hook input, letting the agent stop: ${e.message}\n`);
+      process.stderr.write(`agent-pump: bad hook input, letting the agent stop: ${e.message}\n`);
       return;
     }
     const file = statePath(input.session_id);
-    const cap = Number(process.env.STOPWHINING_RETRIES) || 3;
+    const cap = Number(process.env.AGENTPUMP_RETRIES) || 3;
     const { output, state } = decide(input, { state: loadState(file), cap });
     if (state) saveState(file, state);
     if (output) process.stdout.write(JSON.stringify(output));

@@ -1,7 +1,7 @@
 {
-  "name": "@softwaremovers/stop-whining",
+  "name": "@softwaremovers/agent-pump",
   "version": "0.1.0",
-  "description": "Arnold's Agent Pump: Stop Whining! Proof before \"done\" for AI coding agents.",
+  "description": "Arnold's Agent Pump. Proof before \"done\" for AI coding agents.",
   "keywords": ["agent-skills", "claude-code-plugin", "ai-agents", "guardrails", "codex"],
   "license": "MIT",
   "author": { "name": "Software Movers", "url": "https://softwaremovers.com" },

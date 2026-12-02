@@ -16,8 +16,8 @@ for (const p of copies) {
   if (read(p) !== body) { console.error(`${p} drifted from AGENTS.md`); failed = true; }
 }
 
-if (!/^<!-- stopwhining-mode: (warmup|pump|olympia|off) -->$/.test(agents.split('\n', 1)[0])) {
-  console.error('AGENTS.md line 1 must be <!-- stopwhining-mode: <mode> -->'); failed = true;
+if (!/^<!-- agentpump-mode: (warmup|pump|olympia|off) -->$/.test(agents.split('\n', 1)[0])) {
+  console.error('AGENTS.md line 1 must be <!-- agentpump-mode: <mode> -->'); failed = true;
 }
 
 // SKILL.md is longer, so pin the load-bearing phrases in both instead of byte-comparing.

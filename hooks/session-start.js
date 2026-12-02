@@ -11,5 +11,5 @@ if (mode !== 'off') {
   const skill = fs.readFileSync(path.join(__dirname, '..', 'skills', 'arnold', 'SKILL.md'), 'utf8');
   const rules = skill.replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n*/, '').trim();
   const gate = mode === 'warmup' ? 'stop hook warns only' : 'stop hook blocks "done" without proof';
-  process.stdout.write(`ARNOLD MODE ACTIVE: ${mode} (${gate}). Stop whining. Show me the output.\n\n${rules}\n`);
+  process.stdout.write(`ARNOLD MODE ACTIVE: ${mode} (${gate}). No ego lifts. No fake reps. No "done" without proof.\n\n${rules}\n`);
 }

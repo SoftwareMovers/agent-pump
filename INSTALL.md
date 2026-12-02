@@ -9,18 +9,18 @@ GitHub Copilot: copy `.github/copilot-instructions.md` into your repo's `.github
 Set the mode on line 1 of `AGENTS.md`:
 
 ```
-<!-- stopwhining-mode: pump -->
+<!-- agentpump-mode: pump -->
 ```
 
-`warmup`, `pump` (default), `olympia` or `off`. The `STOPWHINING_MODE` environment variable wins over the file.
+`warmup`, `pump` (default), `olympia` or `off`. The `AGENTPUMP_MODE` environment variable wins over the file.
 
 ## Claude Code (rules + stop gate)
 
 Needs Node 18+ on the PATH.
 
 ```
-/plugin marketplace add softwaremovers/stop-whining
-/plugin install stop-whining@stop-whining
+/plugin marketplace add softwaremovers/agent-pump
+/plugin install agent-pump@agent-pump
 ```
 
 The plugin adds two hooks: `SessionStart` loads the rules, `Stop` runs the evidence gate. Retry counts live in the plugin data folder, per session, so a restart does not reset them.
@@ -33,9 +33,9 @@ Needs Node 18+ on the PATH. Install the plugin from this repo; `.codex-plugin/pl
 
 | Variable | Default | What it does |
 |----------|---------|--------------|
-| `STOPWHINING_MODE` | `pump` | Mode. Wins over line 1 of `AGENTS.md`. |
-| `STOPWHINING_RETRIES` | `3` | Blocks before the agent may stop and a human is told. |
+| `AGENTPUMP_MODE` | `pump` | Mode. Wins over line 1 of `AGENTS.md`. |
+| `AGENTPUMP_RETRIES` | `3` | Blocks before the agent may stop and a human is told. |
 
 ## Uninstall
 
-Delete `AGENTS.md`, or `/plugin uninstall stop-whining`.
+Delete `AGENTS.md`, or `/plugin uninstall agent-pump`.

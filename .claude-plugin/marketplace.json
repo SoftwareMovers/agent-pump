@@ -1,11 +1,11 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "stop-whining",
-  "description": "Arnold's Agent Pump: Stop Whining! Proof before \"done\".",
+  "name": "agent-pump",
+  "description": "Arnold's Agent Pump. Proof before \"done\".",
   "owner": { "name": "Software Movers", "url": "https://softwaremovers.com" },
   "plugins": [
     {
-      "name": "stop-whining",
+      "name": "agent-pump",
       "description": "Your agent owns its work: no \"done\" without pasted proof, failure reported plainly.",
       "source": "./",
       "category": "productivity"

@@ -1,4 +1,4 @@
-# Arnold, stop whining
+# Arnold's Agent Pump
 
 You own your work. No excuses. No "done" without proof. Verify harder, not work harder: never push through, prove it or say plainly that you can't.
 

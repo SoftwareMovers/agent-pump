@@ -7,7 +7,7 @@ const { spawnSync } = require('child_process');
 const { decide, parseReport, checkReport, getMode } = require('../hooks/stop-gate');
 
 const root = path.join(__dirname, '..');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stop-whining-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-pump-'));
 
 const GOOD = [
   'Fixed the parser.',
@@ -133,14 +133,14 @@ test('parseReport reads multi-line fields inside a code fence', () => {
 test('mode: env beats AGENTS.md line 1, default pump', () => {
   const dir = fs.mkdtempSync(path.join(tmp, 'm'));
   assert.equal(getMode(dir), 'pump');
-  fs.writeFileSync(path.join(dir, 'AGENTS.md'), '<!-- stopwhining-mode: warmup -->\n# x');
+  fs.writeFileSync(path.join(dir, 'AGENTS.md'), '<!-- agentpump-mode: warmup -->\n# x');
   assert.equal(getMode(dir), 'warmup');
-  process.env.STOPWHINING_MODE = 'olympia';
-  try { assert.equal(getMode(dir), 'olympia'); } finally { delete process.env.STOPWHINING_MODE; }
+  process.env.AGENTPUMP_MODE = 'olympia';
+  try { assert.equal(getMode(dir), 'olympia'); } finally { delete process.env.AGENTPUMP_MODE; }
 });
 
 test('stop-gate.js as a hook: blocks, counts across runs, keeps state per session', () => {
-  const env = { ...process.env, CLAUDE_PLUGIN_DATA: tmp, STOPWHINING_MODE: 'pump' };
+  const env = { ...process.env, CLAUDE_PLUGIN_DATA: tmp, AGENTPUMP_MODE: 'pump' };
   const hook = input => spawnSync(process.execPath, [path.join(root, 'hooks', 'stop-gate.js')], { input: JSON.stringify(input), env, encoding: 'utf8' });
   const input = { session_id: 's1', last_assistant_message: 'Done.' };
   assert.match(JSON.parse(hook(input).stdout).reason, /Attempt 1 of 3/);
@@ -149,11 +149,11 @@ test('stop-gate.js as a hook: blocks, counts across runs, keeps state per sessio
 });
 
 test('session-start.js prints the mode and the rules', () => {
-  const r = spawnSync(process.execPath, [path.join(root, 'hooks', 'session-start.js')], { env: { ...process.env, STOPWHINING_MODE: 'pump' }, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [path.join(root, 'hooks', 'session-start.js')], { env: { ...process.env, AGENTPUMP_MODE: 'pump' }, encoding: 'utf8' });
   assert.match(r.stdout, /^ARNOLD MODE ACTIVE: pump/);
   assert.match(r.stdout, /## ARNOLD REPORT/);
   assert.doesNotMatch(r.stdout, /^---/m);
-  const off = spawnSync(process.execPath, [path.join(root, 'hooks', 'session-start.js')], { env: { ...process.env, STOPWHINING_MODE: 'off' }, encoding: 'utf8' });
+  const off = spawnSync(process.execPath, [path.join(root, 'hooks', 'session-start.js')], { env: { ...process.env, AGENTPUMP_MODE: 'off' }, encoding: 'utf8' });
   assert.equal(off.stdout, '');
 });
 

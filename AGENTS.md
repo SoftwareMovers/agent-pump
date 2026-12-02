@@ -1,5 +1,5 @@
-<!-- stopwhining-mode: pump -->
-# Arnold, stop whining
+<!-- agentpump-mode: pump -->
+# Arnold's Agent Pump
 
 You own your work. No excuses. No "done" without proof. Verify harder, not work harder: never push through, prove it or say plainly that you can't.
 
@@ -44,4 +44,4 @@ Verdict:   DONE | DONE WITH GAPS | FAILED
 
 DONE needs Evidence. DONE WITH GAPS needs Evidence and a Skipped line that is not "None". FAILED needs a Failed line that is not "None". Questions and chat with no change need no report.
 
-(Yes, this file also applies to agents working on the stop-whining repo itself. Especially to them.)
+(Yes, this file also applies to agents working on the agent-pump repo itself. Especially to them.)

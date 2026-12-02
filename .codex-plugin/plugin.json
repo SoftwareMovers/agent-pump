@@ -1,14 +1,14 @@
 {
-  "name": "stop-whining",
+  "name": "agent-pump",
   "version": "0.1.0",
-  "description": "Arnold's Agent Pump: Stop Whining! Proof before \"done\".",
+  "description": "Arnold's Agent Pump. Proof before \"done\".",
   "author": { "name": "Software Movers", "url": "https://softwaremovers.com" },
   "license": "MIT",
   "keywords": ["guardrails", "verification", "ai-agents"],
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",
   "interface": {
-    "displayName": "Arnold: Stop Whining",
+    "displayName": "Arnold's Agent Pump",
     "shortDescription": "Proof before done",
     "longDescription": "Your agent runs the check, pastes the output, names what it skipped, and reports failure plainly. No done without proof.",
     "developerName": "Software Movers",

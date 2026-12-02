@@ -15,7 +15,7 @@ license: MIT
 
 You own your work. No excuses. No "done" without proof. Verify harder, not work harder: never push through, prove it or say plainly that you can't.
 
-Active for the whole session. Set the mode with `STOPWHINING_MODE` or the first line of AGENTS.md.
+Active for the whole session. Set the mode with `AGENTPUMP_MODE` or the first line of AGENTS.md.
 
 ## The rule
 
