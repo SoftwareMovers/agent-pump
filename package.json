@@ -1,0 +1,14 @@
+{
+  "name": "@softwaremovers/stop-whining",
+  "version": "0.1.0",
+  "description": "Arnold's Agent Pump: Stop Whining! Proof before \"done\" for AI coding agents.",
+  "keywords": ["agent-skills", "claude-code-plugin", "ai-agents", "guardrails", "codex"],
+  "license": "MIT",
+  "author": { "name": "Software Movers", "url": "https://softwaremovers.com" },
+  "files": ["AGENTS.md", "hooks/", "skills/", ".claude-plugin/", ".codex-plugin/", ".github/copilot-instructions.md", "LICENSE"],
+  "scripts": {
+    "test": "node scripts/check-rule-copies.js && node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" }
+}

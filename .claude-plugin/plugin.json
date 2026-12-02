@@ -1,0 +1,9 @@
+{
+  "name": "stop-whining",
+  "version": "0.1.0",
+  "description": "Arnold's Agent Pump: Stop Whining! Proof before \"done\". Blocks a done claim that has no pasted evidence.",
+  "author": { "name": "Software Movers", "url": "https://softwaremovers.com" },
+  "license": "MIT",
+  "keywords": ["guardrails", "verification", "ai-agents", "claude-code-plugin"],
+  "hooks": "./hooks/hooks.json"
+}

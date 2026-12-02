@@ -1,0 +1,19 @@
+{
+  "name": "stop-whining",
+  "version": "0.1.0",
+  "description": "Arnold's Agent Pump: Stop Whining! Proof before \"done\".",
+  "author": { "name": "Software Movers", "url": "https://softwaremovers.com" },
+  "license": "MIT",
+  "keywords": ["guardrails", "verification", "ai-agents"],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Arnold: Stop Whining",
+    "shortDescription": "Proof before done",
+    "longDescription": "Your agent runs the check, pastes the output, names what it skipped, and reports failure plainly. No done without proof.",
+    "developerName": "Software Movers",
+    "category": "Productivity",
+    "capabilities": ["Instructions", "Lifecycle hooks"],
+    "defaultPrompt": ["Use Arnold mode for this task.", "Prove this is done.", "Show me the output."]
+  }
+}
