@@ -1,8 +1,12 @@
-<!-- assets/logo.png goes here: original marker drawing of the 5am coach. No movie stills. -->
+<p align="center">
+  <img src="assets/logo.png" width="220" alt="Arnold, the 5am coach">
+</p>
 
-# Arnold's Agent Pump: Stop Whining!
+<h1 align="center">Arnold's Agent Pump: Stop Whining!</h1>
 
-**Stop whining. Show me the output.**
+<p align="center">
+  <em>Stop whining. Show me the output.</em>
+</p>
 
 ![license](https://img.shields.io/badge/license-MIT-blue) ![agents](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20AGENTS.md-black)
 
