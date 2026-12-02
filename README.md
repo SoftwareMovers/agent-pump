@@ -10,13 +10,15 @@
 
 ![license](https://img.shields.io/badge/license-MIT-blue) ![agents](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20AGENTS.md-black)
 
-> **False-done rate: _pending benchmark_ with Arnold vs. _pending_ without.** We publish the number when [benchmarks/](benchmarks/) has a real one.
+> **False-done rate: _pending_ with Arnold vs. _pending_ without.** That is how often an agent says "done" when it isn't. We publish it when [benchmarks/](benchmarks/) has a real number.
 
 ## Meet Arnold
 
-You know him. He shows up at 5am. He doesn't want to hear why it didn't happen. He wants to see that it did. If it didn't, he wants the truth, and then he wants to know what's next.
+Make your AI agent prove its work before it says "done." No proof sends it back.
 
-Arnold makes your AI agent own its work. No excuses. No "done" without proof.
+You know Arnold. He shows up at 5am. He doesn't want to hear why it didn't happen.
+
+He wants to see that it did. If it didn't, he wants the truth and what's next.
 
 The one rule: **verify harder, not work harder.** Arnold never asks the agent to push through. He asks it to prove it, or say plainly that it can't.
 
@@ -36,7 +38,7 @@ Without Arnold:
 
 > Fixed the date parser. Tests pass, should work now.
 
-With Arnold, the stop hook sends that back: *no proof, no done*. The agent runs the tests, finds one failing, fixes it, and ends with:
+With Arnold, the gate sends that back: *no proof, no done*. The agent runs the tests, finds one failing, fixes it, and ends with:
 
 ```
 ## ARNOLD REPORT
@@ -56,7 +58,7 @@ More in [examples/](examples/).
 
 **Ponytail cuts the fat. Arnold won't let you skip a rep.**
 
-[Ponytail](https://github.com/DietrichGebert/ponytail) decides how little to write. Arnold decides when it's actually done. Run both.
+[Ponytail](https://github.com/DietrichGebert/ponytail) decides how little to write. Arnold decides when it's done. Run both.
 
 ## How it works
 
@@ -72,22 +74,35 @@ Every excuse has a name, so the agent and the reviewer can call it out.
 | "Environment issue" | The evidence, or "I don't know why." |
 | "Tests pass" | Which tests, how many, and the summary line. |
 
-**Failure is allowed. Hiding it isn't.** "I failed, here's why, here's what I tried" passes the gate. A polished "done" with no proof does not.
+**Failure is allowed. Hiding it isn't.** "I failed, here's why, here's what I tried" passes the gate. A polished "done" with no proof doesn't.
 
-**The evidence gate.** When the agent stops after changing files or claiming done, `hooks/stop-gate.js` looks for the `ARNOLD REPORT` block. DONE needs pasted output on the Evidence line. DONE WITH GAPS also needs a Skipped line. FAILED needs a Failed line. Anything less sends the agent back.
+**The gate.** An optional hook (`hooks/stop-gate.js`) runs when the agent tries to stop after changing files or saying "done." It looks for the `ARNOLD REPORT` block.
 
-**Limits, so Arnold doesn't push too hard.** 3 retries, then the agent stops and a human is told. Never edit a test just to turn it green. "I don't know" is a valid answer. No extra work to look busy.
+| Verdict | Needs |
+|---------|-------|
+| DONE | Pasted output on the Evidence line. |
+| DONE WITH GAPS | Pasted output, plus a Skipped line. |
+| FAILED | A Failed line: what broke and what was tried. |
+
+Anything less sends the agent back. After 3 tries, it stops and tells you.
+
+**Limits, so Arnold doesn't push too hard.**
+
+- "I don't know" is a valid answer.
+- No extra work to look busy.
 
 **Modes.** Set line 1 of `AGENTS.md` (`<!-- agentpump-mode: pump -->`) or `AGENTPUMP_MODE`.
 
 | Mode | What it does |
 |------|--------------|
-| `warmup` | Rules only. The hook warns, never blocks. |
-| `pump` | Rules plus the stop hook. Default. |
+| `warmup` | Rules only. The gate warns, never blocks. |
+| `pump` | Rules plus the gate. Default. |
 | `olympia` | Pump, and each named excuse in the report is challenged once. |
 | `off` | Off. Or delete the file. |
 
-**Plain truth:** `AGENTS.md` alone is guidance, not a gate. Any agent that reads it follows the rules. The hard block needs the optional hook, and only hook-capable agents run it (Claude Code, Codex). The gate reads pasted output; it does not re-run your tests.
+**Plain truth:** `AGENTS.md` alone guides; it doesn't block. Only the gate blocks, and only Claude Code and Codex run it.
+
+The gate reads pasted output. It doesn't re-run your tests.
 
 ## The prompt
 
@@ -97,11 +112,11 @@ One prompt: [skills/arnold/SKILL.md](skills/arnold/SKILL.md). `AGENTS.md` is its
 
 Copy `AGENTS.md` into your project root. Done.
 
-Want the hard gate in Claude Code or Codex? See [INSTALL.md](INSTALL.md).
+Want the gate in Claude Code or Codex? See [INSTALL.md](INSTALL.md).
 
 ## Commands
 
-None. It's a rules file. `AGENTS.md` guides; the optional hook enforces.
+None. It's a rules file. `AGENTS.md` guides; the gate blocks.
 
 ## FAQ
 
@@ -113,7 +128,7 @@ None. It's a rules file. `AGENTS.md` guides; the optional hook enforces.
 
 **Does it make my agent slower?** It makes it run the tests it said it ran. That costs what the tests cost.
 
-**Does it understand my test runner?** No. It looks for pasted commands and output. Any runner works.
+**Does it understand my test runner?** No. It looks for pasted commands and output, so any runner works.
 
 ## License
 
